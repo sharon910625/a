@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Dashboard | Premium Feed</title>
     
+    <!-- Google Fonts: Noto Serif JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
 
     <style>
+        /* --- カラーシステム (普魯士藍 & 香檳金) --- */
         :root {
             --prussian-blue: #003153;
             --midnight-blue: #0a192f;
@@ -23,44 +25,62 @@
         body {
             font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
             background-color: var(--bg-light);
-            background-image: linear-gradient(to bottom, #0a192f 0%, #003153 250px, #fdfbf7 400px);
+            background-image: linear-gradient(to bottom, var(--midnight-blue) 0%, var(--prussian-blue) 250px, var(--bg-light) 400px);
             background-repeat: no-repeat;
             margin: 0;
             padding: 20px;
             color: var(--text-main);
             min-height: 100vh;
+            box-sizing: border-box;
         }
 
-        .container { max-width: 1400px; margin: 0 auto; }
-        header { text-align: center; padding: 40px 0 30px 0; margin-bottom: 20px; }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            text-align: center;
+            padding: 40px 0 30px 0;
+            margin-bottom: 20px;
+        }
         
         h1 { 
-            font-size: 2.1em;
-            color: #C5A059; 
-            font-weight: 500;
+            color: var(--champagne-gold); 
+            font-weight: 300;
             letter-spacing: 4px;
-            margin-bottom: 10px;
-            text-shadow: 4px 4px 4px rgba(0,0,0,1);
+            margin: 0 0 10px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
         }
-        .timestamp { color: #a8b2c1; font-size: 0.85em; letter-spacing: 1px; }
 
-        /* --- 佈局架構 --- */
+        .timestamp {
+            color: #a8b2c1;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        /* --- 佈局架構 (Top Row 2欄 / Bottom Row 3欄) --- */
         .top-row {
             display: grid;
             grid-template-columns: 1.5fr 1fr;
             gap: 25px;
             margin-bottom: 25px;
         }
+
         .bottom-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 25px;
         }
+
         @media (max-width: 900px) {
-            .top-row, .bottom-row { grid-template-columns: 1fr; }
+            .top-row, .bottom-row {
+                grid-template-columns: 1fr;
+            }
         }
 
-        /* --- 區塊通用樣式 --- */
+        /* --- 卡片通用樣式 --- */
         .section {
             background: var(--card-bg);
             padding: 25px;
@@ -69,40 +89,47 @@
             box-shadow: 0 8px 20px rgba(0, 49, 83, 0.08);
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
+
         .section:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 25px rgba(0, 49, 83, 0.15);
-            border-color: #C5A059;
+            border-color: var(--champagne-gold);
         }
+
         h2 {
-            color: #003153;
+            color: var(--prussian-blue);
             font-weight: 700;
             font-size: 1.15rem;
             margin-top: 0;
+            margin-bottom: 10px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #C5A059;
+            border-bottom: 1px solid var(--champagne-gold);
         }
 
-        /* --- 搜尋器全新樣式 (上下佈局整合) --- */
-        .search-section { justify-content: flex-start; }
+        /* --- 搜尋器樣式 (半透明柔和底色、緊貼標題下方) --- */
+        .search-section {
+            justify-content: flex-start;
+        }
+
         .search-container-box {
             display: flex;
             flex-direction: column;
             gap: 15px;
-            background: rgba(10, 25, 47, 0.04); 
+            background: rgba(10, 25, 47, 0.04);
             padding: 20px;
             border-radius: 8px;
             margin-top: 10px;
             border: 1px solid rgba(0, 49, 83, 0.1);
         }
+
         .search-input {
             width: 100%;
             background: rgba(255, 255, 255, 0.6);
             border: none;
             border-bottom: 2px solid #a8b2c1;
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             padding: 12px 10px;
             color: var(--text-main);
             font-family: 'Noto Serif JP', serif;
@@ -110,33 +137,63 @@
             box-sizing: border-box;
             border-radius: 4px 4px 0 0;
         }
-        .search-input:focus { background: #fff; border-bottom: 2px solid #C5A059; outline: none; }
+
+        .search-input:focus {
+            background: #ffffff;
+            border-bottom: 2px solid var(--champagne-gold);
+            outline: none;
+        }
+
         .search-btn {
-            background-color: #003153;
-            color: #fdfbf7;
+            background-color: var(--prussian-blue);
+            color: var(--bg-light);
             border: none;
             padding: 12px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             letter-spacing: 2px;
             cursor: pointer;
             transition: all 0.3s ease;
             border-radius: 4px;
+            font-family: 'Noto Serif JP', serif;
         }
-        .search-btn:hover { background-color: #C5A059; color: #003153; }
 
-        /* 內建的搜尋結果區塊 */
+        .search-btn:hover {
+            background-color: var(--champagne-gold);
+            color: var(--prussian-blue);
+        }
+
+        .search-notice {
+            color: #b03a2e;
+            font-size: 0.85rem;
+            display: none;
+            margin-top: -5px;
+        }
+
+        /* 內嵌搜尋結果區塊 */
         #dynamic-search-news {
             margin-top: 20px;
             max-height: 500px;
             overflow-y: auto;
             padding-right: 10px;
         }
-        #dynamic-search-news::-webkit-scrollbar { width: 4px; }
-        #dynamic-search-news::-webkit-scrollbar-thumb { background: #C5A059; }
 
-        /* --- 雜誌排版系統 (Magazine Mode) --- */
-        .news-container { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
+        #dynamic-search-news::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #dynamic-search-news::-webkit-scrollbar-thumb {
+            background: var(--champagne-gold);
+            border-radius: 2px;
+        }
+
+        /* --- 雜誌純文字排版 (Magazine Editorial Typography) --- */
+        .news-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
         
         .mag-txt-item {
             position: relative;
@@ -144,99 +201,218 @@
             display: block;
             padding: 15px 0 15px 15px;
             border-bottom: 1px solid rgba(197, 160, 89, 0.2);
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.3s ease, border-color 0.3s ease;
             margin-top: 15px;
         }
-        .mag-txt-item:hover { transform: translateX(8px); border-bottom: 1px solid #C5A059; }
+
+        .mag-txt-item:hover {
+            transform: translateX(8px);
+            border-bottom: 1px solid var(--champagne-gold);
+        }
         
         .mag-num {
-            position: absolute; top: -15px; left: -10px;
-            font-size: 4rem; font-weight: 900; font-family: 'Arial', sans-serif;
-            color: rgba(197, 160, 89, 0.08); z-index: 0;
-            transition: color 0.4s, transform 0.4s;
+            position: absolute;
+            top: -15px;
+            left: -10px;
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Arial', sans-serif;
+            color: rgba(197, 160, 89, 0.08);
+            z-index: 0;
+            transition: color 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
         }
-        .mag-txt-item:hover .mag-num { color: rgba(197, 160, 89, 0.25); transform: translateY(-5px); }
+
+        .mag-txt-item:hover .mag-num {
+            color: rgba(197, 160, 89, 0.25);
+            transform: translateY(-5px);
+        }
         
         .mag-txt-title {
-            position: relative; z-index: 1; font-weight: 700; line-height: 1.4;
-            transition: color 0.3s, -webkit-text-stroke 0.3s;
+            position: relative;
+            z-index: 1;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+            transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+        }
+
+        .mag-txt-item:not(.top-headline):hover .mag-txt-title {
+            color: var(--champagne-gold);
         }
         
-        /* 第一篇: 普魯士藍、字體最大 */
-        .top-headline { padding-bottom: 25px; border-bottom: 2px solid #003153; }
-        .top-headline .mag-num { font-size: 6rem; top: -25px; color: rgba(0, 49, 83, 0.06); }
-        .top-headline .mag-txt-title { font-size: 1.6rem; color: #003153; }
-        .top-headline:hover .mag-txt-title { color: #C5A059; -webkit-text-stroke: 1px #C5A059; }
-        
-        /* 其他篇: 字體次之 */
-        .mag-txt-item:not(.top-headline) .mag-txt-title { font-size: 1.15rem; color: var(--text-main); }
-        .mag-txt-item:not(.top-headline):hover .mag-txt-title { color: #C5A059; }
+        /* 頭條樣式 (僅供 hybrid 模式第 1 篇使用) */
+        .top-headline {
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--prussian-blue);
+        }
 
-        /* --- 標準排版系統 (Standard Mode) --- */
+        .top-headline .mag-num {
+            font-size: 6rem;
+            top: -25px;
+            color: rgba(0, 49, 83, 0.06);
+        }
+
+        .top-headline .mag-txt-title {
+            font-size: 1.6rem;
+            color: var(--prussian-blue);
+        }
+
+        .top-headline:hover .mag-txt-title {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--champagne-gold);
+        }
+
+        /* --- 標準條列樣式 (Standard List) --- */
         .standard-news-list {
-            list-style: none; padding: 0; margin: 0;
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
-        .standard-news-list li { padding: 12px 0; border-bottom: 1px dashed #e0e0e0; }
-        .standard-news-list li:last-child { border-bottom: none; }
-        .standard-link { font-size: 0.95rem; color: #003153; text-decoration: none; display: block; transition: color 0.3s; line-height: 1.5; }
-        .standard-link:hover { color: #C5A059; }
 
-        /* --- 手風琴折疊面板 (右下角人物) --- */
-        .tracking-group { display: flex; flex-direction: column; gap: 25px; }
+        .standard-news-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .standard-news-list li:last-child {
+            border-bottom: none;
+        }
+
+        .standard-link {
+            font-size: 0.95rem;
+            color: var(--prussian-blue);
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+            line-height: 1.5;
+        }
+
+        .standard-link:hover {
+            color: var(--champagne-gold);
+        }
+
+        /* --- 右下角人物追蹤手風琴面板 (Accordions) --- */
+        .tracking-group {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
         .accordion {
-            background: var(--card-bg); border: 1px solid rgba(197, 160, 89, 0.4); 
-            border-radius: 4px; box-shadow: 0 4px 10px rgba(0, 49, 83, 0.05); overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid rgba(197, 160, 89, 0.4); 
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 49, 83, 0.05);
+            overflow: hidden;
         }
-        .accordion-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 20px; cursor: pointer; background: #fff;
-            border-bottom: 2px solid #C5A059; color: #003153; font-size: 1.15rem; font-weight: 700; transition: background 0.3s;
-        }
-        .accordion-header:hover { background: #fdfbf7; }
-        .toggle-icon { font-size: 0.8rem; transition: transform 0.3s ease; color: #C5A059; }
-        .accordion-content { padding: 0 20px; max-height: 600px; overflow-y: auto; transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out; }
-        .accordion-content.collapsed { max-height: 0; padding: 0 20px; border-bottom: none; }
-        .accordion-content::-webkit-scrollbar { width: 4px; }
-        .accordion-content::-webkit-scrollbar-thumb { background: #C5A059; }
 
-        .loading { color: #737373; font-style: italic; font-size: 0.9em; padding: 10px 0; }
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            background: #ffffff;
+            border-bottom: 2px solid var(--champagne-gold);
+            color: var(--prussian-blue);
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: background 0.3s ease;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: var(--bg-light);
+        }
+
+        .toggle-icon {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+            color: var(--champagne-gold);
+        }
+
+        .accordion-content {
+            padding: 0 20px 15px 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+        }
+
+        .accordion-content.collapsed {
+            max-height: 0;
+            padding: 0 20px;
+            border-bottom: none;
+        }
+
+        .accordion-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .accordion-content::-webkit-scrollbar-thumb {
+            background: var(--champagne-gold);
+            border-radius: 2px;
+        }
+
+        .loading {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.9em;
+            padding: 10px 0;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <!-- ヘッダー -->
     <header>
-        <h1>❁日本のデイリー情報フィード❁</h1>
+        <h1>日本のデイリー情報フィード</h1>
         <div class="timestamp" id="current-date"></div>
     </header>
 
+    <!-- 頂部佈局 (當日大事 + 記事搜尋) -->
     <div class="top-row">
+        <!-- 1. 日本新聞 (混合排版) -->
         <div class="section">
-            <h2>ニュース</h2>
-            <div id="japan-news" class="news-container"><div class="loading">ニュースを読み込み中...</div></div>
+            <h2>日本のニュース・今日の出来事</h2>
+            <div id="japan-news" class="news-container">
+                <div class="loading">ニュースを読み込み中...</div>
+            </div>
         </div>
 
+        <!-- 搜尋欄與內嵌搜尋結果 -->
         <div class="section search-section">
             <h2>記事を検索</h2>
             <div class="search-container-box">
                 <input type="text" id="custom-search-input" class="search-input" placeholder="気になるキーワードを入力...">
+                <div id="search-notice" class="search-notice">キーワードを入力してください</div>
                 <button id="custom-search-btn" class="search-btn">検索</button>
             </div>
             <div id="dynamic-search-news" class="news-container" style="display: none;"></div>
         </div>
     </div>
 
+    <!-- 底部佈局 (三欄位) -->
     <div class="bottom-row">
+        <!-- 2. 文化與生活 (標準條列) -->
         <div class="section">
-            <h2>文化・生活</h2>
-            <div id="culture-life-news" class="news-container"><div class="loading">情報を取得中...</div></div>
+            <h2>文化・生活・旅行・コンビニ</h2>
+            <div id="culture-life-news" class="news-container">
+                <div class="loading">情報を取得中...</div>
+            </div>
         </div>
 
+        <!-- 3. 時尚美妝 (全雜誌排版，無放大頭條) -->
         <div class="section">
-            <h2>ファッション・ビューテイ</h2>
-            <div id="fashion-beauty-news" class="news-container"><div class="loading">トレンドを取得中...</div></div>
+            <h2>ファッション・コスメ・無印良品</h2>
+            <div id="fashion-beauty-news" class="news-container">
+                <div class="loading">トレンドを取得中...</div>
+            </div>
         </div>
 
+        <!-- 4. 人物追蹤折疊面板 (標準條列) -->
         <div class="tracking-group">
             <div class="accordion">
                 <div class="accordion-header" onclick="toggleAccordion('matsumoto-content', 'matsumoto-icon')">
@@ -244,7 +420,9 @@
                     <span class="toggle-icon" id="matsumoto-icon">▼</span>
                 </div>
                 <div class="accordion-content" id="matsumoto-content">
-                    <div id="matsumoto-news" class="news-container"><div class="loading">取得中...</div></div>
+                    <div id="matsumoto-news" class="news-container">
+                        <div class="loading">取得中...</div>
+                    </div>
                 </div>
             </div>
             
@@ -253,8 +431,10 @@
                     <span>豊田裕大</span>
                     <span class="toggle-icon" id="toyoda-icon">▼</span>
                 </div>
-                <div class="accordion-content" id="toyoda-content">
-                    <div id="toyoda-news" class="news-container"><div class="loading">取得中...</div></div>
+                <div class="accordion-content collapsed" id="toyoda-content">
+                    <div id="toyoda-news" class="news-container">
+                        <div class="loading">取得中...</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -262,10 +442,11 @@
 </div>
 
 <script>
+    // 最終更新日時の表示
     document.getElementById('current-date').innerText = `最終更新日時：${new Date().toLocaleString('ja-JP')}`;
     const apiBase = "https://api.rss2json.com/v1/api.json?rss_url=";
 
-    // --- 折疊面板邏輯 ---
+    // --- 折疊面板切換 ---
     function toggleAccordion(contentId, iconId) {
         const content = document.getElementById(contentId);
         const icon = document.getElementById(iconId);
@@ -278,8 +459,7 @@
         }
     }
 
-    // --- 可自訂渲染模式引擎 (Render Mode Engine) ---
-    // renderMode: 'hybrid' (混合), 'standard' (全條列), 'magazine' (全雜誌)
+    // --- 渲染引擎 (hybrid / standard / magazine) ---
     async function fetchCustomNews(rssUrl, elementId, renderMode) {
         const targetElement = document.getElementById(elementId);
         try {
@@ -288,100 +468,118 @@
             
             if (data.status === 'ok') {
                 targetElement.innerHTML = ''; 
-                if (data.items.length === 0) { 
+                if (!data.items || data.items.length === 0) { 
                     targetElement.innerHTML = '<div class="loading">関連データはありません</div>'; 
                     return; 
                 }
 
                 let htmlContent = '';
-                const limit = 10; // 所有區塊皆抓取 10 篇
+                const limit = 10;
+                const items = data.items.slice(0, limit);
                 
-                // 模式 1：全標準字體排版
+                // 模式 1：全標準條列
                 if (renderMode === 'standard') {
                     htmlContent += `<ul class="standard-news-list">`;
-                    data.items.slice(0, limit).forEach(item => {
-                        htmlContent += `<li><a href="${item.link}" target="_blank" class="standard-link">${item.title}</a></li>`;
+                    items.forEach(item => {
+                        htmlContent += `<li><a href="${item.link}" target="_blank" rel="noopener noreferrer" class="standard-link">${item.title}</a></li>`;
                     });
                     htmlContent += `</ul>`;
                 } 
-                // 模式 2：全雜誌排版
+                // 模式 2：全雜誌排版 (全部維持統一的雜誌字體大小，不放大第1篇)
                 else if (renderMode === 'magazine') {
-                    data.items.slice(0, limit).forEach((item, index) => {
+                    items.forEach((item, index) => {
                         const numString = String(index + 1).padStart(2, '0');
-                        // 移除了 isTopHeadline 的判斷，讓所有標題維持一般大小的雜誌排版
                         htmlContent += `
-                            <a href="${item.link}" target="_blank" class="mag-txt-item">
+                            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="mag-txt-item">
                                 <div class="mag-num">${numString}</div>
                                 <div class="mag-txt-title">${item.title}</div>
                             </a>`;
                     });
-                }
-                // 模式 3：混合排版 (前3雜誌，後7標準)
+                } 
+                // 模式 3：混合排版 (前3篇雜誌風且第1篇為普魯士藍大頭條，第4篇起轉為標準條列)
                 else { 
-                    data.items.slice(0, limit).forEach((item, index) => {
+                    items.forEach((item, index) => {
                         if (index < 3) {
                             const numString = String(index + 1).padStart(2, '0');
                             const isTopHeadline = index === 0 ? 'top-headline' : ''; 
                             htmlContent += `
-                                <a href="${item.link}" target="_blank" class="mag-txt-item ${isTopHeadline}">
+                                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="mag-txt-item ${isTopHeadline}">
                                     <div class="mag-num">${numString}</div>
                                     <div class="mag-txt-title">${item.title}</div>
                                 </a>`;
                         } else if (index === 3) {
                             htmlContent += `<ul class="standard-news-list" style="border-top: 1px solid rgba(197, 160, 89, 0.2); padding-top: 10px;">`;
-                            htmlContent += `<li><a href="${item.link}" target="_blank" class="standard-link">${item.title}</a></li>`;
+                            htmlContent += `<li><a href="${item.link}" target="_blank" rel="noopener noreferrer" class="standard-link">${item.title}</a></li>`;
                         } else {
-                            htmlContent += `<li><a href="${item.link}" target="_blank" class="standard-link">${item.title}</a></li>`;
+                            htmlContent += `<li><a href="${item.link}" target="_blank" rel="noopener noreferrer" class="standard-link">${item.title}</a></li>`;
                         }
                     });
-                    if (data.items.length > 3) htmlContent += `</ul>`;
+                    if (items.length > 3) htmlContent += `</ul>`;
                 }
 
                 targetElement.innerHTML = htmlContent;
 
-                // 若為搜尋區塊，確保加載完成後顯示
-                if(elementId === 'dynamic-search-news') {
+                if (elementId === 'dynamic-search-news') {
                     targetElement.style.display = 'flex';
                 }
             } else { 
                 targetElement.innerHTML = '<div class="loading">新しい記事はありません</div>'; 
             }
         } catch (error) { 
+            console.error('Fetch error:', error);
             targetElement.innerHTML = '<div class="loading">読み込みに失敗しました</div>'; 
         }
     }
 
-    // --- 定義網址 ---
+    // --- 定義各頻道網址 (預先編碼日文關鍵字) ---
+    const makeSearchRss = (query) => 
+        `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=ja&gl=JP&ceid=JP:ja`;
+
     const japanNewsRss = "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja";
-    const cultureLifeRss = "https://news.google.com/rss/search?q=日本+(文化+OR+グルメ+OR+旅行+OR+観光+OR+コンビニ)&hl=ja&gl=JP&ceid=JP:ja";
-    const fashionBeautyRss = "https://news.google.com/rss/search?q=(雑誌+OR+レディースファッション+OR+コスメ+新作+OR+無印良品)&hl=ja&gl=JP&ceid=JP:ja";
-    const matsumotoRss = "https://news.google.com/rss/search?q=松本潤+after:2004-01-01+before:2010-12-31&hl=ja&gl=JP&ceid=JP:ja";
-    const toyodaRss = "https://news.google.com/rss/search?q=豊田裕大&hl=ja&gl=JP&ceid=JP:ja";
+    const cultureLifeRss = makeSearchRss("日本 (文化 OR グルメ OR 旅行 OR 観光 OR コンビニ)");
+    const fashionBeautyRss = makeSearchRss("(雑誌 OR レディースファッション OR コスメ 新作 OR 無印良品)");
+    const matsumotoRss = makeSearchRss("松本潤 after:2004-01-01 before:2010-12-31");
+    const toyodaRss = makeSearchRss("豊田裕大");
 
-    // --- 執行自訂渲染 ---
-    fetchCustomNews(japanNewsRss, 'japan-news', 'hybrid');           // 當天大事: 混合排版
-    fetchCustomNews(cultureLifeRss, 'culture-life-news', 'standard'); // 文化生活: 標準條列
-    fetchCustomNews(fashionBeautyRss, 'fashion-beauty-news', 'magazine'); // 時尚美妝: 全雜誌排版
-    
-    // 人物追蹤: 皆為標準條列 (擷取10篇)
-    fetchCustomNews(matsumotoRss, 'matsumoto-news', 'standard').then(() => {
+    // --- 錯開時間依序抓取，避免觸發免費 API 頻率限制 ---
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function loadAllFeeds() {
+        // 初始折疊圖示狀態：松本潤展開、豊田裕大收合
         document.getElementById('matsumoto-icon').style.transform = 'rotate(180deg)';
-    });
-    fetchCustomNews(toyodaRss, 'toyoda-news', 'standard').then(() => {
-        document.getElementById('toyoda-content').classList.add('collapsed');
-    });
 
-    // --- 搜尋邏輯 ---
+        await fetchCustomNews(japanNewsRss, 'japan-news', 'hybrid');
+        await sleep(500);
+        await fetchCustomNews(cultureLifeRss, 'culture-life-news', 'standard');
+        await sleep(500);
+        await fetchCustomNews(fashionBeautyRss, 'fashion-beauty-news', 'magazine');
+        await sleep(500);
+        await fetchCustomNews(matsumotoRss, 'matsumoto-news', 'standard');
+        await sleep(500);
+        await fetchCustomNews(toyodaRss, 'toyoda-news', 'standard');
+    }
+
+    loadAllFeeds();
+
+    // --- 動態搜尋邏輯 ---
     function executeSearch() {
-        const keyword = document.getElementById('custom-search-input').value.trim();
-        if (!keyword) { alert("キーワードを入力してください"); return; }
+        const inputEl = document.getElementById('custom-search-input');
+        const noticeEl = document.getElementById('search-notice');
+        const keyword = inputEl.value.trim();
+
+        if (!keyword) {
+            noticeEl.style.display = 'block';
+            inputEl.focus();
+            return;
+        }
+        noticeEl.style.display = 'none';
 
         const searchResultsContainer = document.getElementById('dynamic-search-news');
         searchResultsContainer.style.display = 'flex';
         searchResultsContainer.innerHTML = '<div class="loading">情報を取得中...</div>';
 
-        const dynamicRss = `https://news.google.com/rss/search?q=${keyword}&hl=ja&gl=JP&ceid=JP:ja`;
-        fetchCustomNews(dynamicRss, 'dynamic-search-news', 'hybrid'); // 搜尋結果預設套用混合排版
+        const dynamicRss = makeSearchRss(keyword);
+        fetchCustomNews(dynamicRss, 'dynamic-search-news', 'hybrid');
     }
 
     document.getElementById('custom-search-btn').addEventListener('click', executeSearch);
