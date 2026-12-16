@@ -561,23 +561,16 @@
 
     loadAllFeeds();
 
-    // --- 動態搜尋邏輯 ---
+    // --- 搜尋邏輯 ---
     function executeSearch() {
-        const inputEl = document.getElementById('custom-search-input');
-        const noticeEl = document.getElementById('search-notice');
-        const keyword = inputEl.value.trim();
-
-        if (!keyword) {
-            noticeEl.style.display = 'block';
-            inputEl.focus();
-            return;
-        }
-        noticeEl.style.display = 'none';
+        const keyword = document.getElementById('custom-search-input').value.trim();
+        if (!keyword) { alert("キーワードを入力してください"); return; }
 
         const searchResultsContainer = document.getElementById('dynamic-search-news');
         searchResultsContainer.style.display = 'flex';
         searchResultsContainer.innerHTML = '<div class="loading">情報を取得中...</div>';
 
+        // 改用 makeSearchRss 確保日文關鍵字有正確編碼
         const dynamicRss = makeSearchRss(keyword);
         fetchCustomNews(dynamicRss, 'dynamic-search-news', 'hybrid');
     }
